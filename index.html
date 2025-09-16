@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker Pro</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-logo">💰</div>
+            <h2>Expense Tracker Pro</h2>
+            <div class="loading-spinner"></div>
+        </div>
+    </div>
+
+    <!-- App Type Selection Modal -->
+    <div id="appTypeModal" class="modal">
+        <div class="modal-content app-type-modal">
+            <div class="modal-header-center">
+                <h2>Choose Your Usage Type</h2>
+                <p>How do you plan to use this expense tracker?</p>
+            </div>
+            <div class="app-type-options">
+                <div class="app-type-card" id="householdOption">
+                    <div class="app-type-icon">🏠</div>
+                    <h3>Household Expenses</h3>
+                    <p>Track personal and family expenses, manage monthly budget</p>
+                </div>
+                <div class="app-type-card" id="businessOption">
+                    <div class="app-type-icon">🏢</div>
+                    <h3>Business/Shop</h3>
+                    <p>Manage business expenses, track revenue and costs</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Salary Setup Modal -->
+    <div id="salaryModal" class="modal hidden">
+        <div class="modal-content salary-modal">
+            <div class="modal-header-center">
+                <h2 id="salaryModalTitle">Set Your Monthly Income</h2>
+                <p id="salaryModalSubtext">Let's start by setting up your monthly income</p>
+            </div>
+            <div class="salary-input-section">
+                <div class="input-group">
+                    <label for="salaryInput" id="salaryInputLabel">Monthly Income (₹)</label>
+                    <input type="number" id="salaryInput" placeholder="Enter your monthly income" min="0">
+                </div>
+                <button id="setSalaryBtn" class="btn-primary btn-large">Get Started</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="mainApp" class="main-app hidden">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="app-title">
+                    <span class="app-icon">💰</span>
+                    <h1>Expense Tracker</h1>
+                </div>
+                <button id="editSalaryBtn" class="btn-secondary">Edit Salary</button>
+            </div>
+        </header>
+
+        <!-- Dashboard -->
+        <section class="dashboard">
+            <div class="dashboard-grid">
+                <div class="stat-card salary-card">
+                    <div class="stat-icon">💵</div>
+                    <div class="stat-content">
+                        <h3>Monthly Salary</h3>
+                        <div id="salaryAmount" class="stat-amount">₹0</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card spent-card">
+                    <div class="stat-icon">💸</div>
+                    <div class="stat-content">
+                        <h3>Total Spent</h3>
+                        <div id="spentAmount" class="stat-amount">₹0</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card earned-card">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-content">
+                        <h3>Extra Earned</h3>
+                        <div id="earnedAmount" class="stat-amount">₹0</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card balance-card">
+                    <div class="stat-icon">💳</div>
+                    <div class="stat-content">
+                        <h3>Balance Left</h3>
+                        <div id="balanceAmount" class="stat-amount">₹0</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Month Selector -->
+        <section class="month-selector">
+            <div class="selector-content">
+                <button id="prevMonth" class="month-nav-btn">‹</button>
+                <div class="current-month">
+                    <div id="currentMonth" class="month-name">January 2024</div>
+                    <div id="monthStats" class="month-stats">0 transactions</div>
+                </div>
+                <button id="nextMonth" class="month-nav-btn">›</button>
+            </div>
+        </section>
+
+        <!-- Action Buttons -->
+        <section class="action-section">
+            <button id="addExpenseBtn" class="action-btn expense-btn">
+                <span class="btn-icon">💸</span>
+                <span>Add Expense</span>
+            </button>
+            <button id="addIncomeBtn" class="action-btn income-btn">
+                <span class="btn-icon">💰</span>
+                <span>Add Income</span>
+            </button>
+        </section>
+
+        <!-- Transactions List -->
+        <section class="transactions-section">
+            <div id="transactionsList" class="transactions-list">
+                <!-- Empty state -->
+                <div id="emptyState" class="empty-state">
+                    <div class="empty-icon">📊</div>
+                    <h3>No transactions yet</h3>
+                    <p>Start by adding your first expense or income</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Add Transaction Modal -->
+    <div id="transactionModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add Expense</h2>
+                <button id="closeModal" class="close-btn">×</button>
+            </div>
+            
+            <form id="transactionForm">
+                <div class="form-group">
+                    <label for="transactionAmount">Amount (₹)</label>
+                    <input type="number" id="transactionAmount" placeholder="Enter amount" min="0" step="0.01" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="transactionCategory">Category</label>
+                    <select id="transactionCategory" required>
+                        <!-- Options will be populated by JS -->
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="transactionDescription">Description</label>
+                    <input type="text" id="transactionDescription" placeholder="What was this for?" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="transactionDate">Date</label>
+                    <input type="date" id="transactionDate" required>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" id="cancelTransaction" class="btn-secondary">Cancel</button>
+                    <button type="submit" id="saveTransaction" class="btn-primary">Save Transaction</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
